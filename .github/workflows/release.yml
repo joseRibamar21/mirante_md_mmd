@@ -117,6 +117,8 @@ jobs:
           generate_release_notes: true
           files: out/*
           body: |
+            **O que há de novo:** https://joseribamar21.github.io/mirante_md_mmd/novidades.html
+
             ## Instalar
 
             | Sistema | Arquivo |
@@ -125,7 +127,7 @@ jobs:
             | **Ubuntu 22.04+ / Debian 12+** | `Mirante-linux-amd64.deb` → `sudo apt install ./Mirante-linux-amd64.deb` |
             | **macOS 10.15+** (Apple Silicon e Intel) | `Mirante-macos-universal.dmg` → arraste o Mirante para Aplicativos |
 
-            No Windows o instalador registra o Mirante para abrir `.md`, `.mmd`, `.gv`, `.tex` e `.txt`. Se o SmartScreen avisar
+            No Windows o instalador registra o Mirante para abrir `.md`, `.mmd`, `.gv`, `.tex`, `.typ`, `.bib` e `.txt`. Se o SmartScreen avisar
             que o app é de um editor desconhecido, clique em **Mais informações → Executar assim mesmo**
             (o instalador ainda não tem assinatura digital).
 

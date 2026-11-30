@@ -29,7 +29,7 @@
   "screenshot": "https://joseribamar21.github.io/mirante_md_mmd/capturas/editor.png",
   "operatingSystem": "Windows 10, Windows 11, macOS, Ubuntu, Debian",
   "applicationCategory": "DeveloperApplication",
-  "softwareVersion": "2.6.0",
+  "softwareVersion": "2.7.0",
   "downloadUrl": "https://github.com/joseRibamar21/mirante_md_mmd/releases/latest",
   "license": "https://opensource.org/licenses/MIT",
   "isAccessibleForFree": true,
@@ -49,19 +49,19 @@
 </script>
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/nav.js" defer></script>
+<script src="assets/site.js" defer></script>
 </head>
 <body>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#"><img src="assets/icon.png" alt="" width="30" height="30">Mirante</a>
+    <a class="brand" href="./"><img src="assets/icon.png" alt="" width="30" height="30">Mirante</a>
     <nav class="links">
-      <a href="#recursos"><span lang="pt">Recursos</span><span lang="en">Features</span></a>
-      <a href="#novidades"><span lang="pt">Novidades</span><span lang="en">What's new</span></a>
+      <a href="recursos.html"><span lang="pt">Recursos</span><span lang="en">Features</span></a>
+      <a href="novidades.html"><span lang="pt">Novidades</span><span lang="en">What's new</span></a>
       <a href="formatos.html"><span lang="pt">Formatos</span><span lang="en">Formats</span></a>
-      <a href="#baixar"><span lang="pt">Baixar</span><span lang="en">Download</span></a>
-      <a href="#ia"><span lang="pt">Para estudar</span><span lang="en">For studying</span></a>
-      <a href="#apoiar"><span lang="pt">Apoiar</span><span lang="en">Support</span></a>
+      <a href="baixar.html"><span lang="pt">Baixar</span><span lang="en">Download</span></a>
+      <a href="./#apoiar"><span lang="pt">Apoiar</span><span lang="en">Support</span></a>
     </nav>
     <div class="tools">
       <a class="pill-btn" id="lang-link" href="en/" hreflang="en" title="English">EN</a>
@@ -76,9 +76,9 @@
 <main>
   <div class="hero">
     <div class="wrap">
-      <a class="badge" href="#novidades" id="ver-badge">
-        <span lang="pt">Novo na <span class="ver">2.7</span>: Typst, Word e modo apresentação</span>
-        <span lang="en">New in <span class="ver">2.7</span>: Typst, Word and presentation mode</span>
+      <a class="badge" href="novidades.html">
+        <span lang="pt">Novo na <span class="ver">2.7</span>: edite direto no documento</span>
+        <span lang="en">New in <span class="ver">2.7</span>: edit right in the document</span>
         <span aria-hidden="true">→</span>
       </a>
       <h1>
@@ -86,22 +86,22 @@
         <span lang="en">Open Markdown and diagrams <span class="grad">with a double click</span></span>
       </h1>
       <p class="lead">
-        <span lang="pt">O Mirante vira o app dos seus arquivos <b>.md</b>, <b>.mmd</b>, <b>.gv</b>, <b>.tex</b>, <b>.typ</b> e <b>.bib</b>: clique duas vezes e eles abrem com um visual limpo e os diagramas desenhados. Edite com o desenho acompanhando enquanto você digita, e tudo se atualiza sozinho quando o arquivo muda no disco.</span>
-        <span lang="en">Mirante becomes the app for your <b>.md</b>, <b>.mmd</b>, <b>.gv</b>, <b>.tex</b>, <b>.typ</b> and <b>.bib</b> files: double-click them and they open with a clean look and the diagrams drawn. Edit while the drawing follows your typing, and everything refreshes when the file changes on disk.</span>
+        <span lang="pt">O app dos seus <b>.md</b>, <b>.mmd</b>, <b>.gv</b>, <b>.tex</b> e <b>.typ</b>: abrem com um visual limpo, com os diagramas desenhados, e se atualizam sozinhos quando o arquivo muda.</span>
+        <span lang="en">The app for your <b>.md</b>, <b>.mmd</b>, <b>.gv</b>, <b>.tex</b> and <b>.typ</b> files: they open with a clean look, diagrams drawn, and refresh on their own when the file changes.</span>
       </p>
       <div class="cta">
-        <a class="btn primary" id="dl-main" href="#baixar">
+        <a class="btn primary" href="baixar.html" data-dl-auto>
           <svg class="i" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
-          <span id="dl-main-label"><span lang="pt">Baixar grátis</span><span lang="en">Download free</span></span>
+          <span data-dl-label><span lang="pt">Baixar grátis</span><span lang="en">Download free</span></span>
         </a>
-        <a class="btn ghost" href="#apoiar">
-          <svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
-          <span lang="pt">Apoiar o projeto</span><span lang="en">Support the project</span>
+        <a class="btn ghost" href="recursos.html">
+          <span lang="pt">Ver o que ele faz</span><span lang="en">See what it does</span>
+          <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
       <div class="meta">
-        <span lang="pt">Windows · Linux · macOS · Grátis e de código aberto (MIT)</span>
-        <span lang="en">Windows · Linux · macOS · Free and open source (MIT)</span>
+        <span lang="pt">Windows · Linux · macOS · Grátis e de código aberto (MIT) · <a href="baixar.html">outros sistemas</a></span>
+        <span lang="en">Windows · Linux · macOS · Free and open source (MIT) · <a href="baixar.html">other systems</a></span>
       </div>
       <div class="shot reveal">
         <video autoplay muted loop playsinline preload="metadata" poster="assets/demo-poster.jpg" aria-label="Demonstração do Mirante">
@@ -112,247 +112,61 @@
     </div>
   </div>
 
-  <section id="recursos">
+  <section class="spot">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="eyebrow"><span lang="pt">Recursos</span><span lang="en">Features</span></div>
-        <h2><span lang="pt">Tudo o que você precisa para ler e desenhar</span><span lang="en">Everything you need to read and draw</span></h2>
-        <p><span lang="pt">Leve, rápido e sem conta, nuvem ou assinatura. Tema claro e escuro, em português e inglês.</span><span lang="en">Light and fast, with no account, cloud or subscription. Light and dark themes, in English and Portuguese.</span></p>
-      </div>
-      <div class="grid">
-        <div class="card feat reveal">
-          <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M14 3.5H7.5A1.5 1.5 0 006 5v14a1.5 1.5 0 001.5 1.5h4"/><path d="M14 3.5v4h4v3"/><path d="M14.5 13.5l6 2.2-2.6 1.1-1.1 2.6z"/></svg></div>
-          <h3><span lang="pt">Abre com um clique duplo</span><span lang="en">Opens with a double click</span></h3>
-          <p><span lang="pt">No Windows, no macOS e no Linux, o Mirante aparece como app dos seus documentos e diagramas. Salvou em outro programa? Ele redesenha na hora. <a href="formatos.html">Veja os formatos</a>.</span><span lang="en">On Windows, macOS and Linux, Mirante shows up as the app for your documents and diagrams. Saved it in another program? It redraws right away. <a href="formatos.html">See the formats</a>.</span></p>
-        </div>
-        <div class="card feat reveal">
-          <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M14 3.5H7.5A1.5 1.5 0 006 5v14a1.5 1.5 0 001.5 1.5h9A1.5 1.5 0 0018 19V7.5z"/><path d="M14 3.5v4h4M9 12.5h6M9 16h4"/></svg></div>
-          <h3><span lang="pt">Markdown completo</span><span lang="en">Full Markdown</span></h3>
-          <p><span lang="pt">Tabelas, listas de tarefas, código com destaque, notas de rodapé e diagramas Mermaid e Graphviz no meio do texto, com zoom e tela cheia.</span><span lang="en">Tables, task lists, highlighted code, footnotes and Mermaid and Graphviz diagrams inside the text, with zoom and full screen.</span></p>
-        </div>
-        <div class="card feat reveal">
-          <div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="8.5" y="10" width="7" height="4" rx="2"/><path d="M8.5 12c-2 0-2-5-4.5-5M8.5 12c-2 0-2 5-4.5 5M15.5 12c2 0 2-5 4.5-5M15.5 12c2 0 2 5 4.5 5"/></svg></div>
-          <h3><span lang="pt">Mapas mentais editáveis</span><span lang="en">Editable mind maps</span></h3>
-          <p><span lang="pt">Arraste nós, renomeie com duplo clique e crie filhos pelo teclado. Quatro layouts, com desfazer e refazer.</span><span lang="en">Drag nodes, rename with a double click and add children from the keyboard. Four layouts, with undo and redo.</span></p>
-        </div>
-        <div class="card feat reveal">
-          <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></div>
-          <h3><span lang="pt">Editor ao vivo</span><span lang="en">Live editor</span></h3>
-          <p><span lang="pt">O código ao lado ou em outra janela, com o desenho mudando enquanto você digita.</span><span lang="en">Code on the side or in its own window, with the drawing changing as you type.</span></p>
-        </div>
-        <div class="card feat reveal">
-          <div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.3 7.2l7.4 1M7 8.4l1.5 7.2M16.4 10l-5.6 6.4"/></svg></div>
-          <h3><span lang="pt">Graphviz sem instalar nada</span><span lang="en">Graphviz, nothing to install</span></h3>
-          <p><span lang="pt">Arquivos .gv e .dot com todos os motores de layout: dot, neato, circo, twopi, fdp e outros.</span><span lang="en">.gv and .dot files with every layout engine: dot, neato, circo, twopi, fdp and more.</span></p>
-        </div>
-        <div class="card feat reveal">
-          <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 6.5L12 3l8 3.5-8 3.5z"/><path d="M7 8v5c0 1.5 2.2 3 5 3s5-1.5 5-3V8M20 6.5V12"/></svg></div>
-          <h3><span lang="pt">Também para estudar</span><span lang="en">Good for studying too</span></h3>
-          <p><span lang="pt">Fórmulas de matemática e química, caixas de destaque, perguntas com resposta escondida, modo revisão e um mapa mental gerado pelos títulos. <a href="#ia">Peça o material a uma IA</a>.</span><span lang="en">Math and chemistry formulas, callout boxes, questions with hidden answers, review mode and a mind map built from the headings. <a href="#ia">Ask an AI for the material</a>.</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="novidades" style="padding-top: 0">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="eyebrow"><span lang="pt">Novidades</span><span lang="en">What's new</span></div>
-        <h2><span lang="pt">Do rascunho à entrega</span><span lang="en">From draft to hand-in</span></h2>
-        <p><span lang="pt">Escreva no formato que preferir, apresente para a turma e entregue no formato que pedirem.</span><span lang="en">Write in the format you like, present it to the class and hand it in the format they ask for.</span></p>
-      </div>
-
       <div class="show reveal">
-        <div class="media">
-          <video autoplay muted loop playsinline preload="none" poster="assets/apresentacao-poster.jpg" aria-label="Modo apresentação: os slides passando">
-            <source src="assets/apresentacao.webm" type="video/webm">
-            <source src="assets/apresentacao.mp4" type="video/mp4">
-          </video>
-        </div>
+        <div class="media"><img src="capturas/edicao-visual.webp" alt="Documento em edição no Mirante, com o menu de blocos aberto" loading="lazy" width="1100" height="740"></div>
         <div>
-          <div class="kicker"><span lang="pt">Modo apresentação</span><span lang="en">Presentation mode</span></div>
-          <h3><span lang="pt">Seu .md vira slides</span><span lang="en">Your .md becomes slides</span></h3>
-          <p><span lang="pt">Separe as partes com <code class="x">---</code> e aperte <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>P</kbd>: tela cheia, com fórmulas, diagramas, tabelas e código no lugar.</span><span lang="en">Split the parts with <code class="x">---</code> and press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>P</kbd>: full screen, with formulas, diagrams, tables and code in place.</span></p>
+          <div class="kicker"><span lang="pt">Novo</span><span lang="en">New</span></div>
+          <h3><span lang="pt">Edite direto no documento</span><span lang="en">Edit right in the document</span></h3>
+          <p><span lang="pt">Toque no lápis e escreva no texto já formatado, sem ver Markdown. O arquivo continua sendo Markdown puro.</span><span lang="en">Tap the pencil and type into the formatted text, without seeing Markdown. The file stays plain Markdown.</span></p>
           <ul class="ticks">
-            <li><span lang="pt">Setas, espaço ou clique para avançar</span><span lang="en">Arrows, space or a click to move on</span></li>
-            <li><span lang="pt">Sem <code class="x">---</code>? Cada título <code class="x">##</code> começa um slide</span><span lang="en">No <code class="x">---</code>? Each <code class="x">##</code> heading starts a slide</span></li>
-            <li><span lang="pt">Também funciona com LaTeX (Beamer) e Typst</span><span lang="en">Also works with LaTeX (Beamer) and Typst</span></li>
+            <li><span lang="pt">Digite <code class="x">/</code> para inserir títulos, listas, tabelas, fórmulas e diagramas</span><span lang="en">Type <code class="x">/</code> to insert headings, lists, tables, formulas and diagrams</span></li>
+            <li><span lang="pt">Arraste blocos e edite tabelas como numa planilha</span><span lang="en">Drag blocks and edit tables like a spreadsheet</span></li>
           </ul>
+          <div class="cta" style="justify-content: flex-start; margin-top: 22px">
+            <a class="btn ghost" href="novidades.html"><span lang="pt">Tudo o que há de novo</span><span lang="en">Everything that's new</span><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
         </div>
-      </div>
-
-      <div class="show flip reveal">
-        <div class="media"><img src="capturas/typst.webp" alt="Documento Typst com o código ao lado e a página compilada" loading="lazy" width="1100" height="740"></div>
-        <div>
-          <div class="kicker">Typst</div>
-          <h3><span lang="pt">Typst compilado de verdade, offline</span><span lang="en">Real Typst compilation, offline</span></h3>
-          <p><span lang="pt">Abra um <b>.typ</b> e veja as páginas como no PDF final, acompanhando a digitação. Erros aparecem com linha e coluna.</span><span lang="en">Open a <b>.typ</b> and see the pages exactly as in the final PDF, following your typing. Errors show up with line and column.</span></p>
-          <ul class="ticks">
-            <li><span lang="pt">O compilador do Typst vem dentro do app</span><span lang="en">The Typst compiler ships inside the app</span></li>
-            <li><span lang="pt"><b>Arquivo → Exportar PDF</b> gera o PDF final</span><span lang="en"><b>File → Export PDF</b> writes the final PDF</span></li>
-            <li><span lang="pt">Citações com <code class="x">@chave</code> e um <b>.bib</b></span><span lang="en">Citations with <code class="x">@key</code> and a <b>.bib</b></span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="show reveal">
-        <div class="media"><img src="capturas/word.webp" alt="Estudo exportado para Word, com fórmulas, caixas de destaque, tabela e diagrama" loading="lazy" width="1100" height="740"></div>
-        <div>
-          <div class="kicker">Word</div>
-          <h3><span lang="pt">Exporte para Word (.docx)</span><span lang="en">Export to Word (.docx)</span></h3>
-          <p><span lang="pt">Para quem precisa entregar em Word: o documento sai com títulos, tabelas e caixas de destaque, prontos para editar.</span><span lang="en">For when you have to hand it in as Word: the document comes out with headings, tables and callout boxes, ready to edit.</span></p>
-          <ul class="ticks">
-            <li><span lang="pt">Fórmulas viram equações do Word, editáveis</span><span lang="en">Formulas become editable Word equations</span></li>
-            <li><span lang="pt">Diagramas entram como imagem</span><span lang="en">Diagrams go in as images</span></li>
-            <li><span lang="pt">Notas de rodapé de verdade, citações e referências</span><span lang="en">Real footnotes, citations and references</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="show flip reveal" id="latex">
-        <div class="media"><img src="capturas/latex.webp" alt="Prévia formatada de um arquivo .tex" loading="lazy" width="1100" height="740"></div>
-        <div>
-          <div class="kicker">LaTeX</div>
-          <h3><span lang="pt">LaTeX sem complicação, com modelo ABNT</span><span lang="en">LaTeX made easy, with an ABNT template</span></h3>
-          <p><span lang="pt">Leia um <b>.tex</b> sem compilar, ou escreva em Markdown e entregue no formato que a faculdade pede.</span><span lang="en">Read a <b>.tex</b> without compiling it, or write in Markdown and hand in the format your school asks for.</span></p>
-          <ul class="ticks">
-            <li><span lang="pt">Prévia com seções numeradas, fórmulas, tabelas e teoremas</span><span lang="en">Preview with numbered sections, formulas, tables and theorems</span></li>
-            <li><span lang="pt">Exporta .tex pronto para compilar ou subir no Overleaf</span><span lang="en">Exports a .tex ready to compile or upload to Overleaf</span></li>
-            <li><span lang="pt">Modelo abnTeX2: capa, folha de rosto, resumo e sumário</span><span lang="en">abnTeX2 template: cover, title page, abstract and contents</span></li>
-            <li><span lang="pt">Botão em cada tabela para copiá-la em LaTeX</span><span lang="en">A button on each table to copy it as LaTeX</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="show reveal">
-        <div class="media"><img src="capturas/abnt.webp" alt="Trabalho em Markdown com citações no padrão da ABNT" loading="lazy" width="1100" height="740"></div>
-        <div>
-          <div class="kicker"><span lang="pt">Bibliografia</span><span lang="en">Bibliography</span></div>
-          <h3><span lang="pt">Citações no padrão da ABNT</span><span lang="en">Citations in the ABNT style</span></h3>
-          <p><span lang="pt">Abra um <b>.bib</b> e veja as referências formatadas. Cite com <code class="x">[@chave]</code> e o Mirante escreve (SOUZA; LIMA, 2020) e monta a lista no fim.</span><span lang="en">Open a <b>.bib</b> and see the references formatted. Cite with <code class="x">[@key]</code> and Mirante writes (SOUZA; LIMA, 2020) and builds the list at the end.</span></p>
-          <ul class="ticks">
-            <li><span lang="pt">O mesmo .bib serve ao Markdown, ao LaTeX e ao Typst</span><span lang="en">The same .bib works for Markdown, LaTeX and Typst</span></li>
-            <li><span lang="pt">Página na citação: <code class="x">[@chave, p. 40]</code></span><span lang="en">Page in the citation: <code class="x">[@key, p. 40]</code></span></li>
-            <li><span lang="pt">Vai junto na exportação para LaTeX e Word</span><span lang="en">Carried over when exporting to LaTeX and Word</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="show flip reveal">
-        <div class="media"><img src="capturas/obsidian.webp" alt="Nota do Obsidian com links, destaque, etiquetas, caixas e nota de rodapé" loading="lazy" width="1100" height="740"></div>
-        <div>
-          <div class="kicker">Obsidian</div>
-          <h3><span lang="pt">Suas notas do Obsidian, do jeito que são</span><span lang="en">Your Obsidian notes, as they are</span></h3>
-          <p><span lang="pt">Abra uma nota do cofre e tudo aparece como no Obsidian. Clique num link e a nota é procurada no cofre inteiro.</span><span lang="en">Open a note from your vault and everything shows up as in Obsidian. Click a link and the note is looked up across the whole vault.</span></p>
-          <ul class="ticks">
-            <li><span lang="pt">Links <code class="x">[[nota]]</code>, <code class="x">[[nota#seção]]</code> e imagens <code class="x">![[foto.png]]</code></span><span lang="en">Links <code class="x">[[note]]</code>, <code class="x">[[note#section]]</code> and images <code class="x">![[photo.png]]</code></span></li>
-            <li><span lang="pt"><code class="x">==destaque==</code>, <code class="x">#etiquetas</code> e notas de rodapé</span><span lang="en"><code class="x">==highlight==</code>, <code class="x">#tags</code> and footnotes</span></li>
-            <li><span lang="pt">Todos os tipos de caixa, inclusive as recolhíveis</span><span lang="en">Every callout type, including foldable ones</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="show reveal">
-        <div class="media"><img src="capturas/miniaturas.webp" alt="Miniaturas de arquivos .md, .mmd, .gv, .tex e .typ no gerenciador de arquivos" loading="lazy" width="1100" height="740"></div>
-        <div>
-          <div class="kicker"><span lang="pt">Gerenciador de arquivos</span><span lang="en">File manager</span></div>
-          <h3><span lang="pt">Veja o conteúdo antes de abrir</span><span lang="en">See what's inside before opening</span></h3>
-          <p><span lang="pt">No Linux, os seus arquivos mostram uma prévia da página ou do diagrama no lugar do ícone genérico, com o tipo no canto.</span><span lang="en">On Linux, your files show a preview of the page or diagram instead of a generic icon, with the type in the corner.</span></p>
-          <ul class="ticks">
-            <li><span lang="pt">Nautilus e outros que seguem o padrão do freedesktop</span><span lang="en">Nautilus and others that follow the freedesktop standard</span></li>
-            <li><span lang="pt">Markdown, Mermaid, Graphviz, LaTeX e Typst</span><span lang="en">Markdown, Mermaid, Graphviz, LaTeX and Typst</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="more-link reveal">
-        <a class="btn ghost" href="formatos.html">
-          <svg class="i" viewBox="0 0 24 24"><path d="M14 3.5H7.5A1.5 1.5 0 006 5v14a1.5 1.5 0 001.5 1.5h9A1.5 1.5 0 0018 19V7.5z"/><path d="M14 3.5v4h4M9 12.5h6M9 16h4"/></svg>
-          <span lang="pt">Todos os formatos que o Mirante abre e exporta</span><span lang="en">Every format Mirante opens and exports</span>
-        </a>
       </div>
     </div>
   </section>
 
   <section style="padding-top: 0">
     <div class="wrap">
-      <div class="gallery">
-        <figure class="reveal"><img src="capturas/editor.png" alt="" loading="lazy" width="1100" height="750"><figcaption><span lang="pt">Mapa mental com o código ao lado</span><span lang="en">Mind map with the code on the side</span></figcaption></figure>
-        <figure class="reveal"><img src="capturas/markdown-diagrama.png" alt="" loading="lazy" width="1100" height="750"><figcaption><span lang="pt">Markdown com diagrama no meio do texto</span><span lang="en">Markdown with a diagram inside the text</span></figcaption></figure>
-        <figure class="reveal"><img src="capturas/mapa-escuro.png" alt="" loading="lazy" width="1100" height="750"><figcaption><span lang="pt">Tema escuro</span><span lang="en">Dark theme</span></figcaption></figure>
-        <figure class="reveal"><img src="capturas/mapa-radial.png" alt="" loading="lazy" width="1100" height="750"><figcaption><span lang="pt">Layout radial</span><span lang="en">Radial layout</span></figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="baixar" class="alt">
-    <div class="wrap">
       <div class="sec-head reveal">
-        <div class="eyebrow"><span lang="pt">Baixar</span><span lang="en">Download</span></div>
-        <h2><span lang="pt">Instale em um minuto</span><span lang="en">Install in a minute</span></h2>
-        <p><span lang="pt">Versão <b class="ver">2.6.0</b> · <a href="https://github.com/joseRibamar21/mirante_md_mmd/releases/latest">o que mudou</a></span><span lang="en">Version <b class="ver">2.6.0</b> · <a href="https://github.com/joseRibamar21/mirante_md_mmd/releases/latest">what's new</a></span></p>
+        <h2><span lang="pt">Conheça o Mirante</span><span lang="en">Get to know Mirante</span></h2>
       </div>
-      <div class="dl">
-        <div class="card reveal" id="card-win">
-          <div class="os">
-            <svg viewBox="0 0 24 24" fill="currentColor" style="color: var(--accent)"><path d="M3 5.5l7.5-1v7H3zM11.5 4.3L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
-            <div><h3>Windows</h3><div class="sub"><span lang="pt">Windows 10 e 11, 64 bits</span><span lang="en">Windows 10 and 11, 64-bit</span></div></div>
-          </div>
-          <a class="btn primary" href="https://github.com/joseRibamar21/mirante_md_mmd/releases/latest/download/Mirante-windows-x64-setup.exe">
-            <svg class="i" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
-            <span lang="pt">Baixar instalador (.exe)</span><span lang="en">Download installer (.exe)</span>
-          </a>
-          <div class="more"><a href="https://github.com/joseRibamar21/mirante_md_mmd/releases/latest/download/Mirante-windows-x64.msi"><span lang="pt">Pacote .msi</span><span lang="en">.msi package</span></a></div>
-          <p class="note"><span lang="pt">Se o SmartScreen avisar sobre editor desconhecido, clique em <b>Mais informações → Executar assim mesmo</b>. O instalador ainda não tem assinatura digital.</span><span lang="en">If SmartScreen warns about an unknown publisher, click <b>More info → Run anyway</b>. The installer is not digitally signed yet.</span></p>
-        </div>
-        <div class="card reveal" id="card-linux">
-          <div class="os">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: #e95420"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="3.5" r="1.6" fill="currentColor"/><circle cx="4.6" cy="16.2" r="1.6" fill="currentColor"/><circle cx="19.4" cy="16.2" r="1.6" fill="currentColor"/></svg>
-            <div><h3>Linux</h3><div class="sub"><span lang="pt">Ubuntu 22.04+ e Debian 12+, 64 bits</span><span lang="en">Ubuntu 22.04+ and Debian 12+, 64-bit</span></div></div>
-          </div>
-          <a class="btn primary" href="https://github.com/joseRibamar21/mirante_md_mmd/releases/latest/download/Mirante-linux-amd64.deb">
-            <svg class="i" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
-            <span lang="pt">Baixar pacote (.deb)</span><span lang="en">Download package (.deb)</span>
-          </a>
-          <code class="cmd"><span>sudo apt install ./Mirante-linux-amd64.deb</span><button type="button" data-copy="sudo apt install ./Mirante-linux-amd64.deb" aria-label="Copiar"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0014.5 4h-9A1.5 1.5 0 004 5.5v9A1.5 1.5 0 005.5 16H8"/></svg></button></code>
-          <p class="note"><span lang="pt">Em breve também na Snap Store, pelo App Center do Ubuntu.</span><span lang="en">Coming soon to the Snap Store, through the Ubuntu App Center.</span></p>
-        </div>
-        <div class="card reveal" id="card-mac">
-          <div class="os">
-            <svg viewBox="0 0 24 24" fill="currentColor" style="color: var(--fg)"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7a4.5 4.5 0 00-3.5-1.9c-1.5-.2-2.9.9-3.6.9-.8 0-1.9-.9-3.1-.8a4.7 4.7 0 00-4 2.4c-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.1.8c1.3 0 2.1-1.2 2.9-2.4a10 10 0 001.3-2.7 4.2 4.2 0 01-2.5-3.9zM14 5.6a4.1 4.1 0 001-3.1 4.3 4.3 0 00-2.8 1.5 4 4 0 00-1 3 3.6 3.6 0 002.8-1.4z"/></svg>
-            <div><h3>macOS</h3><div class="sub"><span lang="pt">macOS 10.15+, Apple Silicon e Intel</span><span lang="en">macOS 10.15+, Apple Silicon and Intel</span></div></div>
-          </div>
-          <a class="btn primary" href="https://github.com/joseRibamar21/mirante_md_mmd/releases/latest/download/Mirante-macos-universal.dmg">
-            <svg class="i" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
-            <span lang="pt">Baixar para Mac (.dmg)</span><span lang="en">Download for Mac (.dmg)</span>
-          </a>
-          <p class="note"><span lang="pt">Abra o .dmg e arraste o Mirante para Aplicativos. O app ainda não é autenticado pela Apple: na primeira vez, abra, feche o aviso e vá em <b>Ajustes do Sistema → Privacidade e Segurança → Abrir Mesmo Assim</b>.</span><span lang="en">Open the .dmg and drag Mirante to Applications. The app isn't notarized by Apple yet: the first time, open it, close the warning and go to <b>System Settings → Privacy &amp; Security → Open Anyway</b>.</span></p>
-        </div>
+      <div class="explore">
+        <a class="card feat go reveal" href="recursos.html">
+          <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></div>
+          <h3><span lang="pt">Recursos</span><span lang="en">Features</span></h3>
+          <p><span lang="pt">Editor ao vivo, mapas mentais, apresentação, Typst, Word, LaTeX e ABNT.</span><span lang="en">Live editor, mind maps, presentations, Typst, Word, LaTeX and ABNT.</span></p>
+          <span class="arrow"><span lang="pt">Ver recursos</span><span lang="en">See features</span><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="card feat go reveal" href="novidades.html">
+          <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></div>
+          <h3><span lang="pt">Novidades</span><span lang="en">What's new</span></h3>
+          <p><span lang="pt">O que chegou na versão <span class="ver">2.7</span> e em cada versão antes dela.</span><span lang="en">What arrived in version <span class="ver">2.7</span> and in every version before it.</span></p>
+          <span class="arrow"><span lang="pt">Ver novidades</span><span lang="en">See what's new</span><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="card feat go reveal" href="formatos.html">
+          <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M14 3.5H7.5A1.5 1.5 0 006 5v14a1.5 1.5 0 001.5 1.5h9A1.5 1.5 0 0018 19V7.5z"/><path d="M14 3.5v4h4M9 12.5h6M9 16h4"/></svg></div>
+          <h3><span lang="pt">Formatos</span><span lang="en">Formats</span></h3>
+          <p><span lang="pt">Os sete tipos de arquivo que ele abre e para onde exporta.</span><span lang="en">The seven kinds of file it opens and where it exports to.</span></p>
+          <span class="arrow"><span lang="pt">Ver formatos</span><span lang="en">See formats</span><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="card feat go reveal" href="baixar.html">
+          <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></div>
+          <h3><span lang="pt">Baixar</span><span lang="en">Download</span></h3>
+          <p><span lang="pt">Windows, Linux e macOS. Grátis, sem conta e sem anúncios.</span><span lang="en">Windows, Linux and macOS. Free, no account and no ads.</span></p>
+          <span class="arrow"><span lang="pt">Instalar</span><span lang="en">Install</span><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section id="ia">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="eyebrow"><span lang="pt">Para estudar</span><span lang="en">For studying</span></div>
-        <h2><span lang="pt">Peça a uma IA, abra no Mirante</span><span lang="en">Ask an AI, open in Mirante</span></h2>
-        <p><span lang="pt">Para quem estuda: copie um prompt, cole no Claude, ChatGPT ou Gemini com o seu conteúdo e receba um material pronto para estudar: tópicos, fórmulas, diagramas e perguntas com resposta escondida.</span><span lang="en">If you study: copy a prompt, paste it into Claude, ChatGPT or Gemini with your content and get material ready to study: topics, formulas, diagrams and questions with hidden answers.</span></p>
-      </div>
-      <div class="grid" id="ai-cards"></div>
-      <div class="ai-guide card reveal">
-        <div>
-          <h3><span lang="pt">Guia de formato completo</span><span lang="en">Full format guide</span></h3>
-          <p><span lang="pt">Cole nas instruções de um Projeto do Claude ou nas instruções personalizadas do ChatGPT e todo material já sai pronto para o Mirante, com o que ele desenha e os limites.</span><span lang="en">Paste it into a Claude Project's instructions or ChatGPT's custom instructions and every answer comes out ready for Mirante, with what it renders and its limits.</span></p>
-        </div>
-        <div class="ai-guide-btns">
-          <a class="btn ghost" href="ia/guia.md" lang="pt">Ver o guia</a><a class="btn ghost" href="ia/guide.md" lang="en">View the guide</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="apoiar" class="support">
+  <section id="apoiar" class="support alt">
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="eyebrow"><span lang="pt">Apoiar</span><span lang="en">Support</span></div>
@@ -376,6 +190,26 @@
       </div>
     </div>
   </section>
+
+  <section id="comecar" class="final">
+    <div class="wrap">
+      <div class="final-box reveal">
+        <img src="assets/icon.png" alt="" width="64" height="64">
+        <h2><span lang="pt">Pronto para abrir seus arquivos?</span><span lang="en">Ready to open your files?</span></h2>
+        <p><span lang="pt">Grátis, sem conta e sem anúncios. Instala em um minuto.</span><span lang="en">Free, no account and no ads. Installs in a minute.</span></p>
+        <div class="cta">
+          <a class="btn primary" href="baixar.html" data-dl-auto>
+            <svg class="i" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+            <span data-dl-label><span lang="pt">Baixar grátis</span><span lang="en">Download free</span></span>
+          </a>
+        </div>
+        <div class="meta">
+          <span lang="pt">Windows · Linux · macOS · <a href="baixar.html">outros sistemas e instruções</a></span>
+          <span lang="en">Windows · Linux · macOS · <a href="baixar.html">other systems and instructions</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -384,137 +218,5 @@
     <div><a href="https://github.com/joseRibamar21/mirante_md_mmd">GitHub</a> · <a href="https://github.com/joseRibamar21/mirante_md_mmd/releases">Releases</a> · <a href="privacidade.html"><span lang="pt">Privacidade</span><span lang="en">Privacy</span></a></div>
   </div>
 </footer>
-
-<script>
-(function () {
-  const root = document.documentElement;
-  const REPO = "joseRibamar21/mirante_md_mmd";
-
-  /* idioma: cada versão tem o seu endereço (/ e /en/), para o Google indexar as duas */
-  const t = (pt, en) => (root.dataset.lang === "pt" ? pt : en);
-
-  /* ---------- versão atual ---------- */
-  fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then((r) => (r.ok ? r.json() : null)).then((j) => {
-    if (!j || !j.tag_name) return;
-    const v = j.tag_name.replace(/^v/, "");
-    document.querySelectorAll("b.ver").forEach((e) => (e.textContent = v));
-    document.querySelectorAll("span.ver").forEach((e) => (e.textContent = v.split(".").slice(0, 2).join(".")));
-  }).catch(() => {});
-
-  /* ---------- botão principal aponta para o sistema de quem visita ---------- */
-  const ua = navigator.userAgent;
-  const os = /Windows/i.test(ua) ? "win" : /Macintosh|Mac OS X/i.test(ua) && !/iPhone|iPad/i.test(ua) ? "mac"
-    : /Linux/i.test(ua) && !/Android/i.test(ua) ? "linux" : null;
-  const DL = {
-    win: ["Mirante-windows-x64-setup.exe", '<span lang="pt">Baixar para Windows</span><span lang="en">Download for Windows</span>'],
-    linux: ["Mirante-linux-amd64.deb", '<span lang="pt">Baixar para Linux</span><span lang="en">Download for Linux</span>'],
-    mac: ["Mirante-macos-universal.dmg", '<span lang="pt">Baixar para Mac</span><span lang="en">Download for Mac</span>'],
-  };
-  if (os) {
-    document.getElementById("dl-main").href = `https://github.com/${REPO}/releases/latest/download/${DL[os][0]}`;
-    document.getElementById("dl-main-label").innerHTML = DL[os][1];
-  }
-
-  /* ---------- copiar ---------- */
-  async function copy(text, el) {
-    try { await navigator.clipboard.writeText(text); } catch (_) {
-      const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); } catch (_) {} ta.remove();
-    }
-    if (el) {
-      el.classList.add("copied");
-      if (el.classList.contains("ai-copy")) { const was = el.textContent; el.textContent = t("Copiado!", "Copied!"); setTimeout(() => (el.textContent = was), 1400); }
-      setTimeout(() => el.classList.remove("copied"), 1400);
-    }
-  }
-  document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-copy]");
-    if (b) copy(b.dataset.copy, b);
-  });
-  document.getElementById("share-btn").addEventListener("click", (e) => {
-    const data = { title: "Mirante", text: t("Visualizador e editor de Markdown e diagramas, grátis.", "Free Markdown and diagram viewer and editor."), url: location.href.split("#")[0] };
-    if (navigator.share) navigator.share(data).catch(() => {});
-    else copy(data.url, e.currentTarget);
-  });
-
-  /* ---------- prompts para IA (docs/ia/prompts.json, os mesmos do app) ---------- */
-  const AI_ICON = {
-    doc: '<path d="M14 3.5H7.5A1.5 1.5 0 006 5v14a1.5 1.5 0 001.5 1.5h9A1.5 1.5 0 0018 19V7.5z"/><path d="M14 3.5v4h4M9 12.5h6M9 16h4"/>',
-    question: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 014.8.9c0 1.7-2.4 2.3-2.4 3.6M12 16.8h.01"/>',
-    both: '<rect x="8.5" y="10" width="7" height="4" rx="2"/><path d="M8.5 12c-2 0-2-5-4.5-5M8.5 12c-2 0-2 5-4.5 5M15.5 12c2 0 2-5 4.5-5M15.5 12c2 0 2 5 4.5 5"/>',
-  };
-  let PROMPTS = null;
-  function renderPrompts() {
-    const box = document.getElementById("ai-cards");
-    if (!PROMPTS) return;
-    const L = root.dataset.lang === "pt" ? "pt" : "en";
-    box.innerHTML = PROMPTS.map((p) => `<div class="card feat ai-card reveal in">
-      <div class="ic"><svg class="i" viewBox="0 0 24 24">${AI_ICON[p.icon] || AI_ICON.doc}</svg></div>
-      <h3>${p.title[L]}</h3><p>${p.desc[L]}</p>
-      <button class="btn primary ai-copy" type="button" data-copy="">${t("Copiar prompt", "Copy prompt")}</button></div>`).join("");
-    box.querySelectorAll(".ai-copy").forEach((b, i) => (b.dataset.copy = PROMPTS[i].text[L]));
-  }
-  fetch(new URL("ia/prompts.json", document.baseURI)).then((r) => r.json()).then((j) => { PROMPTS = j.prompts; renderPrompts(); }).catch(() => {});
-
-  /* ---------- doações ---------- */
-  const D = window.MIRANTE_DOAR || {};
-  // BR Code (Pix "copia e cola") estático, com CRC16-CCITT no fim
-  function pixPayload({ chave, nome, cidade }) {
-    const f = (id, v) => id + String(v.length).padStart(2, "0") + v;
-    const clean = (s, n) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9 ]/g, "").toUpperCase().slice(0, n);
-    let p = f("00", "01") + f("26", f("00", "br.gov.bcb.pix") + f("01", chave)) + f("52", "0000") + f("53", "986") + f("58", "BR") +
-      f("59", clean(nome, 25)) + f("60", clean(cidade, 15)) + f("62", f("05", "***")) + "6304";
-    let crc = 0xffff;
-    for (let i = 0; i < p.length; i++) {
-      crc ^= p.charCodeAt(i) << 8;
-      for (let b = 0; b < 8; b++) crc = crc & 0x8000 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
-    }
-    return p + crc.toString(16).toUpperCase().padStart(4, "0");
-  }
-  let qrLib = null;
-  const loadQr = () => qrLib || (qrLib = new Promise((ok, fail) => {
-    const s = document.createElement("script");
-    s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js";
-    s.onload = () => ok(window.qrcode); s.onerror = fail; document.head.appendChild(s);
-  }));
-  const ICON = {
-    pix: '<svg class="i" viewBox="0 0 24 24" style="color:#32bcad"><path d="M12 2.8l3.6 3.6-3.6 3.6-3.6-3.6zM12 14l3.6 3.6-3.6 3.6-3.6-3.6zM2.8 12l3.6-3.6 3.6 3.6-3.6 3.6zM14 12l3.6-3.6 3.6 3.6-3.6 3.6z"/></svg>',
-    gh: '<svg class="i" viewBox="0 0 24 24" style="color:#db61a2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
-    kofi: '<svg class="i" viewBox="0 0 24 24" style="color:#ff5e5b"><path d="M4 8h12v6a5 5 0 01-5 5H9a5 5 0 01-5-5zM16 9h1.5a2.5 2.5 0 010 5H16M8 3.5v2M12 3.5v2"/></svg>',
-  };
-  function renderGive() {
-    const box = document.getElementById("give");
-    const cards = [];
-    const pix = D.pix || {};
-    if (pix.chave && pix.nome && pix.cidade) {
-      const code = pixPayload(pix);
-      cards.push(`<div class="card reveal in"><h3>${ICON.pix} Pix</h3>
-        <p>${t("Aponte a câmera do app do banco ou use o Pix copia e cola. Qualquer valor ajuda.", "Scan with your bank app or use Pix copy-and-paste. Any amount helps.")}</p>
-        <div class="pix-qr" id="pix-qr" aria-label="QR code Pix"></div>
-        <button class="btn ghost" type="button" data-copy="${code}">${t("Copiar código Pix", "Copy Pix code")}</button></div>`);
-      loadQr().then((qrcode) => {
-        const q = qrcode(0, "M"); q.addData(code); q.make();
-        const el = document.getElementById("pix-qr");
-        if (el) el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-      }).catch(() => {});
-    }
-    if (D.githubSponsors) cards.push(`<div class="card reveal in"><h3>${ICON.gh} GitHub Sponsors</h3>
-      <p>${t("Apoio mensal ou único com cartão, direto pelo GitHub.", "Monthly or one-time support by card, right on GitHub.")}</p>
-      <a class="btn primary" href="https://github.com/sponsors/${encodeURIComponent(D.githubSponsors)}">${t("Patrocinar", "Sponsor")}</a></div>`);
-    if (D.kofi) cards.push(`<div class="card reveal in"><h3>${ICON.kofi} Ko-fi</h3>
-      <p>${t("Pague um café com cartão ou PayPal, de qualquer país.", "Buy a coffee by card or PayPal, from any country.")}</p>
-      <a class="btn primary" href="https://ko-fi.com/${encodeURIComponent(D.kofi)}">${t("Pagar um café", "Buy a coffee")}</a></div>`);
-    box.innerHTML = cards.join("");
-    box.hidden = !cards.length;
-  }
-  renderGive();
-
-  /* ---------- entrada suave ao rolar ---------- */
-  const io = "IntersectionObserver" in window && new IntersectionObserver((es) => {
-    for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }, { rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".reveal").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
-})();
-</script>
 </body>
 </html>

@@ -7,7 +7,9 @@
 //!   compilado daqui, porque a página sozinha não compila.
 //!
 //! O registro (DllRegisterServer) é por usuário, em HKCU, e o instalador o chama por meio do `mirante.exe
-//! --register-preview` (o NSIS é 32 bits e não carregaria esta DLL de 64).
+//! --register-preview` (o NSIS é 32 bits e não carregaria esta DLL de 64). Quando há permissão, as classes
+//! também vão para HKLM: com conta de administrador e o UAC desligado, o COM ignora as classes por usuário ao
+//! criar o handler fora do processo (a miniatura roda isolada num dllhost), e responderia "Class not registered".
 
 use std::cell::RefCell;
 use std::ffi::c_void;
@@ -429,9 +431,13 @@ fn preview_script(path: &Path) -> String {
 /* ---------------------------------------------------------------- registro (HKCU) */
 
 fn set_value(key: &str, name: Option<&str>, value: &str) -> Result<()> {
+    set_value_in(HKEY_CURRENT_USER, key, name, value)
+}
+
+fn set_value_in(root: HKEY, key: &str, name: Option<&str>, value: &str) -> Result<()> {
     let mut h = HKEY::default();
     unsafe {
-        RegCreateKeyExW(HKEY_CURRENT_USER, &HSTRING::from(key), None, None, REG_OPTION_NON_VOLATILE, KEY_WRITE, None, &mut h, None).ok()?;
+        RegCreateKeyExW(root, &HSTRING::from(key), None, None, REG_OPTION_NON_VOLATILE, KEY_WRITE, None, &mut h, None).ok()?;
         let wide: Vec<u16> = value.encode_utf16().chain(Some(0)).collect();
         let bytes = std::slice::from_raw_parts(wide.as_ptr() as *const u8, wide.len() * 2);
         let r = match name {
@@ -444,9 +450,39 @@ fn set_value(key: &str, name: Option<&str>, value: &str) -> Result<()> {
 }
 
 fn delete_tree(key: &str) {
+    delete_tree_in(HKEY_CURRENT_USER, key);
+}
+
+fn delete_tree_in(root: HKEY, key: &str) {
     unsafe {
-        let _ = RegDeleteTreeW(HKEY_CURRENT_USER, &HSTRING::from(key));
+        let _ = RegDeleteTreeW(root, &HSTRING::from(key));
     }
+}
+
+/// As duas classes COM (nome, DLL e modelo de threads) numa raiz do registro.
+fn register_classes(root: HKEY, dll: &str) -> Result<()> {
+    let (thumb, prev) = (clsid_str(&CLSID_THUMBNAIL), clsid_str(&CLSID_PREVIEW));
+    for (clsid, name) in [(&thumb, "Mirante: miniaturas"), (&prev, "Mirante: painel de visualização")] {
+        let k = format!(r"Software\Classes\CLSID\{clsid}");
+        set_value_in(root, &k, None, name)?;
+        set_value_in(root, &format!(r"{k}\InprocServer32"), None, dll)?;
+        set_value_in(root, &format!(r"{k}\InprocServer32"), Some("ThreadingModel"), "Apartment")?;
+    }
+    let k = format!(r"Software\Classes\CLSID\{prev}");
+    set_value_in(root, &k, Some("AppID"), PREVHOST_APPID)?;
+    set_value_in(root, &k, Some("DisplayName"), "Mirante")?;
+    Ok(())
+}
+
+/// O valor padrão de uma chave, se existir.
+fn read_value_in(root: HKEY, key: &str) -> Option<String> {
+    let mut buf = [0u16; 1024];
+    let mut len = (buf.len() * 2) as u32;
+    let r = unsafe { RegGetValueW(root, &HSTRING::from(key), None, RRF_RT_REG_SZ, None, Some(buf.as_mut_ptr() as *mut c_void), Some(&mut len)) };
+    if r.is_err() {
+        return None;
+    }
+    Some(String::from_utf16_lossy(&buf[..(len as usize / 2).saturating_sub(1)]))
 }
 
 /// O ProgID que a extensão usa agora (o valor padrão de HKCR\.ext), se houver.
@@ -497,15 +533,12 @@ extern "system" fn DllUnregisterServer() -> HRESULT {
 fn register() -> Result<()> {
     let dll = dll_path().to_string_lossy().into_owned();
     let (thumb, prev) = (clsid_str(&CLSID_THUMBNAIL), clsid_str(&CLSID_PREVIEW));
-    for (clsid, name) in [(&thumb, "Mirante: miniaturas"), (&prev, "Mirante: painel de visualização")] {
-        let k = format!(r"Software\Classes\CLSID\{clsid}");
-        set_value(&k, None, name)?;
-        set_value(&format!(r"{k}\InprocServer32"), None, &dll)?;
-        set_value(&format!(r"{k}\InprocServer32"), Some("ThreadingModel"), "Apartment")?;
+    register_classes(HKEY_CURRENT_USER, &dll)?;
+    // sem permissão (o caso comum: instalação por usuário, sem elevação) fica só o HKCU, que basta
+    if register_classes(HKEY_LOCAL_MACHINE, &dll).is_err() {
+        delete_tree_in(HKEY_LOCAL_MACHINE, &format!(r"Software\Classes\CLSID\{thumb}"));
+        delete_tree_in(HKEY_LOCAL_MACHINE, &format!(r"Software\Classes\CLSID\{prev}"));
     }
-    let k = format!(r"Software\Classes\CLSID\{prev}");
-    set_value(&k, Some("AppID"), PREVHOST_APPID)?;
-    set_value(&k, Some("DisplayName"), "Mirante")?;
     for ext in THUMB_EXT {
         for root in shellex_roots(ext) {
             set_value(&format!(r"{root}\ShellEx\{SHELLEX_THUMBNAIL}"), None, &thumb)?;
@@ -535,6 +568,14 @@ fn unregister() {
     }
     delete_tree(&format!(r"Software\Classes\CLSID\{thumb}"));
     delete_tree(&format!(r"Software\Classes\CLSID\{prev}"));
+    // a cópia em HKLM só sai se for a desta instalação (outra conta pode ter instalado o Mirante em outro lugar)
+    let dll = dll_path().to_string_lossy().to_lowercase();
+    for clsid in [&thumb, &prev] {
+        let k = format!(r"Software\Classes\CLSID\{clsid}\InprocServer32");
+        if read_value_in(HKEY_LOCAL_MACHINE, &k).is_some_and(|v| v.to_lowercase() == dll) {
+            delete_tree_in(HKEY_LOCAL_MACHINE, &format!(r"Software\Classes\CLSID\{clsid}"));
+        }
+    }
     unsafe {
         let mut h = HKEY::default();
         if RegOpenKeyExW(HKEY_CURRENT_USER, w!(r"Software\Microsoft\Windows\CurrentVersion\PreviewHandlers"), None, KEY_WRITE, &mut h).is_ok() {

@@ -1,6 +1,6 @@
 [package]
 name = "mirante-preview"
-version = "2.6.0"
+version = "2.7.0"
 description = "Prévia do Mirante no gerenciador de arquivos: miniaturas e painel do Explorer (Windows), miniaturas do Quick Look (Mac)"
 license = "MIT"
 edition = "2024"

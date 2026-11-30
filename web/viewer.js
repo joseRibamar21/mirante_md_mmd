@@ -31,6 +31,7 @@
     parsed: null, els: null, selected: null, editing: null,
     history: [], future: [], typing: false, editorOpen: false, seq: 0, popover: null, detached: false,
     block: false, blockSent: "", linked: false, quietBlocks: null, // diagrama de um .md aberto em janela própria
+    visual: false,                        // edição visual: escrever direto no documento formatado (todo arquivo abre em leitura)
   };
 
   /* Ponte com a camada nativa: Tauri (Windows e Linux) ou o app GTK antigo. Fora do app, nada. */
@@ -114,6 +115,7 @@
     "Setas": "Arrows", "Navegar entre nós": "Move between nodes", "Mover entre irmãos": "Move among siblings",
     "Arrastar nó sobre outro": "Drag a node onto another", "Mudar de pai": "Change parent",
   };
+  if (window.MiranteVisual) Object.assign(EN, window.MiranteVisual.EN);
   const PT = { welcome: "Abra um arquivo <b>.md</b>, <b>.mmd</b>, <b>.gv</b> ou <b>.txt</b> com <kbd>Ctrl</kbd> <kbd>O</kbd><br>ou arraste-o para esta janela." };
   const langOf = (l) => (/^pt/i.test(l || "") ? "pt" : "en");
   let LANG = langOf(window.MIRANTE_LANG || navigator.language);
@@ -466,6 +468,24 @@
         renderer: (t) => `<span class="math-inline${t.display ? " display" : ""}" data-tex="${escapeHtml(t.text)}"></span>`,
       },
     ],
+  });
+  /* edição visual: fórmulas, links do Obsidian, citações, notas, #tags e imagens no meio do texto viram
+   * "átomos" que guardam o Markdown original (data-md); _itálico_ e __negrito__ lembram o delimitador. */
+  let atomize = false;
+  const atom = (raw, h) => (atomize ? `<span class="vb-atom" data-md="${encodeURIComponent(raw)}">${h}</span>` : h);
+  {
+    const R = marked.defaults.extensions.renderers;
+    for (const name of ["footnoteRef", "wikilink", "obsCommentInline", "tag", "blockId", "citation", "mathInline"]) {
+      const orig = R[name];
+      if (orig) R[name] = function (t) { return atom(t.raw, orig.apply(this, arguments)); };
+    }
+  }
+  marked.use({
+    renderer: {
+      em(t) { return `<em${atomize && t.raw[0] === "_" ? ' data-d="_"' : ""}>${this.parser.parseInline(t.tokens)}</em>`; },
+      strong(t) { return `<strong${atomize && t.raw[0] === "_" ? ' data-d="_"' : ""}>${this.parser.parseInline(t.tokens)}</strong>`; },
+      image(t) { return atomize ? atom(t.raw, marked.Renderer.prototype.image.call(this, t)) : false; },
+    },
   });
   const slugify = (t) => t.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-");
   function addHeadingIds(root) {
@@ -998,15 +1018,63 @@
     E.src.focus();
   });
 
+  /* ---------------- edição visual (visual.js) ---------------- */
+  const canVisual = () => S.kind === "md" && !S.lang && !EMBED && !EDITOR_ONLY && !S.block;
+  const VIS = window.MiranteVisual.create({
+    doc: E.doc, tr, icon, toast, frontMatter: FRONT_MATTER,
+    calm: () => calm() || body.classList.contains("fx-lite"),
+    highlight: (code, lang) => {
+      try { if (lang && hljs.getLanguage(lang)) return hljs.highlight(code, { language: lang, ignoreIllegals: true }).value; } catch (_) { /* cai no texto puro */ }
+      return escapeHtml(code);
+    },
+    /* prévia de um trecho de Markdown (campo de edição do bloco): o mesmo desenho do documento */
+    preview: async (el, md) => {
+      const my = S.seq;
+      let h;
+      fnState = { defs: new Map(), order: [], refs: 0 };
+      try { h = marked.parse(md); h += footnotesHtml(); } catch (err) { h = errorBox("Markdown", err); } finally { fnState = null; }
+      el.innerHTML = DOMPurify.sanitize(h, { ADD_ATTR: ["data-mermaid", "data-dot", "data-tex", "target"] });
+      applyCallouts(el);
+      await renderMath(el, my);
+      for (const d of el.querySelectorAll(".mermaid-block")) {
+        const dot = d.dataset.dot != null;
+        const r = dot ? await dotSvg(decodeURIComponent(d.dataset.dot)) : await mermaidSvg(decodeURIComponent(d.dataset.mermaid || ""), my);
+        if (!el.isConnected) return;
+        d.innerHTML = r.error ? errorBox(tr(dot ? "Erro no grafo Graphviz" : "Erro no diagrama Mermaid"), r.error) : r.svg || "";
+      }
+    },
+    lex: (src) => marked.lexer(src),
+    parse: (toks) => { atomize = true; try { return marked.parser(toks); } finally { atomize = false; } },
+    redraw: () => draw(),
+    /* o texto mudou no documento: vai para o editor de código e para o histórico, sem redesenhar */
+    commit: (t, { structural }) => {
+      if (t === S.text) return;
+      if (structural || !S.typing) pushHistory(S.text);
+      if (structural) S.typing = false;
+      else { S.typing = true; clearTimeout(S.typeT); S.typeT = setTimeout(() => (S.typing = false), 900); }
+      S.text = t;
+      syncEditor(); setDirty(S.text !== S.saved); notifySource();
+    },
+  });
+  function toggleVisual() {
+    S.visual = !S.visual;
+    body.classList.toggle("visual-on", S.visual && canVisual());
+    draw();
+  }
+
   async function renderMarkdown(my) {
-    if (S.lang === "typ") return renderTypst();
+    if (S.lang === "typ") { VIS.detach(); body.classList.remove("visual-on"); return renderTypst(); }
+    const vis = S.visual && canVisual();
+    body.classList.toggle("visual-on", vis);
     const fm = S.lang ? null : frontMatter(S.text);
     const entries = fm && fm.bibliography.length ? bibEntries(fm.bibliography) : [];
     mdCiter = entries.length ? new MiranteBib.Citer(entries, { lang: LANG, style: fm.numeric ? "numeric" : "authoryear" }) : null;
     let raw;
     fnState = { defs: new Map(), order: [], refs: 0 };
+    let visHtml = null;
     try {
-      raw = marked.parse(mdSource().replace(FRONT_MATTER, ""));
+      visHtml = vis ? VIS.html(S.text) : null;
+      raw = visHtml != null ? visHtml : marked.parse(mdSource().replace(FRONT_MATTER, ""));
       raw += footnotesHtml();
       // as referências citadas vão no fim, como na exportação para LaTeX
       if (mdCiter) { const list = mdCiter.list({ all: fm.nocite }); if (list) raw += marked.parse(list); }
@@ -1022,6 +1090,7 @@
     addTableButtons();
     await renderMath(E.doc, my);
     if (my !== S.seq) return;
+    if (visHtml != null) VIS.attach(); else VIS.detach();
     const blockEls = [...E.doc.querySelectorAll(".mermaid-block")];
     for (const [i, el] of blockEls.entries()) {
       if (el.dataset.dot != null) {
@@ -1062,6 +1131,7 @@
       if (my !== S.seq) return;
       enhanceBlock(el, i);
     }
+    if (visHtml != null) VIS.playFx();
     // janelas de diagrama abertas: mudanças feitas aqui (ou no disco) vão para elas
     if (S.linked && S.text !== S.quietBlocks) post({ type: "blocks", list: diagramBlocks().map((b) => b.code) });
   }
@@ -1172,6 +1242,7 @@
       E.docScroll.scrollTop = o.fit ? 0 : y;
       if (S.lang !== "typ") refreshSlides();
     } else if (S.kind === "mmd") {
+      VIS.detach(); body.classList.remove("visual-on");
       const t0 = performance.now();
       const r = await renderDiagram(my, o.live, o.force);
       if (my !== S.seq) return;
@@ -1618,11 +1689,13 @@
     if (S.editing) cancelRename();
     if (!S.history.length) return toast(tr("Nada para desfazer"));
     S.future.push(S.text); S.text = S.history.pop(); S.typing = false;
+    VIS.animateNext();
     syncEditor(); setDirty(S.text !== S.saved); notifySource(); draw();
   }
   function redo() {
     if (!S.future.length) return toast(tr("Nada para refazer"));
     S.history.push(S.text); S.text = S.future.pop(); S.typing = false;
+    VIS.animateNext();
     syncEditor(); setDirty(S.text !== S.saved); notifySource(); draw();
   }
 
@@ -1853,6 +1926,7 @@
   function buildDock() {
     if (!S.kind || S.kind === "txt") { E.dock.innerHTML = ""; return; }
     let h = btn("toggleEditor", "code", S.detached ? "Ir para a janela de código" : "Editor de código (Ctrl+E)", S.editorOpen || S.detached);
+    if (canVisual()) h += btn("visual", "pencil", S.visual ? "Voltar à leitura" : "Editar no documento", S.visual);
     if (S.kind === "mmd" && S.sub === "mindmap") {
       h += SEP + seg("layout", [
         ["both", "both", "Dois lados"], ["right", "right", "Para a direita"], ["down", "down", "Vertical (de cima para baixo)"],
@@ -1915,6 +1989,7 @@
 
   const commands = {
     toggleEditor: () => (S.detached ? post({ type: "focusEditor" }) : toggleEditor()),
+    visual: () => toggleVisual(),
     spacing: () => (S.popover ? closePopover() : openPopover("spacing")),
     answers: () => toggleAnswers(),
     headingsMap: () => openHeadingsMap(),
@@ -2626,7 +2701,7 @@
     if (fresh) bibs.files.clear();       // outro arquivo (ou recarregado): os .bib são lidos de novo
     if (p.prefs) S.prefs = { ...DEFAULTS, ...p.prefs };
     S.block = !!p.block; S.blockSent = p.text;
-    if (fresh) { S.history = []; S.future = []; S.selected = null; S.mdZoom = 1; S.hasFit = false; }
+    if (fresh) { S.history = []; S.future = []; S.selected = null; S.mdZoom = 1; S.hasFit = false; S.visual = false; }
     else if (p.text !== S.text) pushHistory(S.text);
     S.text = p.text; S.saved = p.text; S.typing = false;
     setDirty(false);

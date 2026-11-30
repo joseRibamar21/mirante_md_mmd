@@ -20,6 +20,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/nav.js" defer></script>
+<script src="assets/site.js" defer></script>
 </head>
 <body>
 
@@ -27,10 +28,10 @@
   <div class="wrap">
     <a class="brand" href="./"><img src="assets/icon.png" alt="" width="30" height="30">Mirante</a>
     <nav class="links">
-      <a href="./#recursos"><span lang="pt">Recursos</span><span lang="en">Features</span></a>
-      <a href="./#novidades"><span lang="pt">Novidades</span><span lang="en">What's new</span></a>
-      <a href="#abre" aria-current="page"><span lang="pt">Formatos</span><span lang="en">Formats</span></a>
-      <a href="./#baixar"><span lang="pt">Baixar</span><span lang="en">Download</span></a>
+      <a href="recursos.html"><span lang="pt">Recursos</span><span lang="en">Features</span></a>
+      <a href="novidades.html"><span lang="pt">Novidades</span><span lang="en">What's new</span></a>
+      <a href="formatos.html" aria-current="page"><span lang="pt">Formatos</span><span lang="en">Formats</span></a>
+      <a href="baixar.html"><span lang="pt">Baixar</span><span lang="en">Download</span></a>
       <a href="./#apoiar"><span lang="pt">Apoiar</span><span lang="en">Support</span></a>
     </nav>
     <div class="tools">
@@ -183,9 +184,9 @@ author: Ana Souza</span>
         </table>
       </div>
       <div class="more-link reveal">
-        <a class="btn primary" href="./#baixar">
+        <a class="btn primary" href="baixar.html" data-dl-auto>
           <svg class="i" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
-          <span lang="pt">Baixar grátis</span><span lang="en">Download free</span>
+          <span data-dl-label><span lang="pt">Baixar grátis</span><span lang="en">Download free</span></span>
         </a>
       </div>
     </div>
@@ -199,14 +200,5 @@ author: Ana Souza</span>
   </div>
 </footer>
 
-<script>
-  /* entrada suave ao rolar */
-  (function () {
-    const io = "IntersectionObserver" in window && new IntersectionObserver((es) => {
-      for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }, { rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll(".reveal").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
-  })();
-</script>
 </body>
 </html>

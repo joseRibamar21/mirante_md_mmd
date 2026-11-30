@@ -59,6 +59,11 @@ edite direto nele: o painel de código fica ao lado e o desenho acompanha enquan
 - **Mapas mentais editáveis**: quatro layouts (dois lados, direita, vertical, radial) além do original do
   Mermaid; arraste um nó sobre outro para mudar de pai, renomeie com duplo clique e crie filhos e irmãos
   pelo teclado, com desfazer e refazer.
+- **Edição no documento** (o lápis da barra de baixo): escreva direto no texto formatado, no estilo do Notion, sem
+  ver Markdown. <kbd>/</kbd> insere blocos (título, lista, tabela, citação, aviso, código, fórmula, diagrama), selecionar
+  texto mostra a barra de formatação, os blocos se arrastam para mudar de ordem e as tabelas têm alças para inserir,
+  mover, alinhar e excluir linhas e colunas (também por <kbd>Alt</kbd> <kbd>Shift</kbd> e as setas). Todo arquivo abre
+  só para leitura, e o arquivo continua sendo Markdown puro: só o bloco editado muda.
 - **Editor ao lado** (<kbd>Ctrl</kbd> <kbd>E</kbd>) ou em janela separada (<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>O</kbd>),
   com o desenho atualizando ao vivo.
 - **Miniaturas no gerenciador de arquivos** (Linux): no Nautilus e em outros que seguem o padrão do
@@ -243,10 +248,20 @@ Distribuição:
 
 Recursos:
 
-- [ ] **Próximo:** modo de edição visual, no estilo do Notion: escrever direto no documento formatado,
+- [x] Modo de edição visual, no estilo do Notion: escrever direto no documento formatado,
   com `/` para inserir blocos (título, lista, tabela, citação, aviso, fórmula, diagrama), barra de formatação
   ao selecionar texto e arrastar blocos para reordenar. O arquivo continua sendo Markdown puro, e o editor de
   código segue disponível para quem prefere
+- [ ] Imagens no LaTeX: respeitar o `\graphicspath`, seguir o `\input`/`\include` e mostrar figuras `.pdf` e `.eps`
+- [ ] Ctrl+F também no código, não só na prévia
+- [ ] Clique duplo na prévia leva o código até a linha correspondente
+- [ ] Botão de exportar na barra de baixo (PDF por padrão)
+- [ ] Exportar PDF direto, sem a janela de impressão do sistema e suas várias opções
+- [ ] Criar um arquivo novo pelo próprio editor
+- [ ] Painel lateral com os arquivos da pasta, fácil de mostrar e esconder, para trocar de arquivo
+  (útil em projetos LaTeX com vários arquivos)
+- [ ] Atalho para abrir o terminal na pasta do arquivo (para usar o git, por exemplo)
+- [ ] LaTeX compilado de verdade, com pacotes e layouts como o de duas colunas
 - [x] LaTeX: prévia de `.tex` e exportação do Markdown para `.tex`
 - [ ] Prévia no gerenciador de arquivos: miniaturas no Linux, painel de visualização do Explorer no Windows
   e Quick Look no Mac

@@ -143,6 +143,23 @@
     give.hidden = !cards.length;
   }
 
+  /* ---------- contador de visitas (GoatCounter: sem cookies e sem dados pessoais) ----------
+     Só conta no site publicado. Cada link de download conta um clique com o arquivo e a página
+     ("baixar Mirante-linux-amd64.deb · início"); quem chega por ?ref=linkedin aparece com essa origem. */
+  const GOATCOUNTER = "jose-ribamar";   // o código da conta, o que vem antes de .goatcounter.com
+  if (GOATCOUNTER && /(^|\.)github\.io$/.test(location.hostname)) {
+    const page = location.pathname.replace(/^.*\/mirante_md_mmd/, "").replace(/(index)?\.html$/, "") || "/";
+    document.querySelectorAll('a[href*="/releases/latest/download/"]').forEach((a) => {
+      a.dataset.goatcounterClick = `baixar ${a.href.split("/").pop()} · ${page}`;
+      a.dataset.goatcounterTitle = a.textContent.trim();
+    });
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://gc.zgo.at/count.js";
+    s.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`;
+    document.head.appendChild(s);
+  }
+
   /* ---------- entrada suave ao rolar ---------- */
   const io = "IntersectionObserver" in window && new IntersectionObserver((es) => {
     for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
